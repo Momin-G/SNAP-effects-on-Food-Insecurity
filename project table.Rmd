@@ -1,0 +1,460 @@
+---
+title: "Project Draft"
+output: html_document
+date: "2026-03-28"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+library(readxl)
+library(dplyr)
+library(lubridate)
+library(stargazer)
+library(dplyr)
+library(tidyverse)
+
+Food <- read_excel("/Users/mominghayoor/Desktop/ `Lab1_HPS`/ecometrics /Assignment #1/trends.xlsx",skip = 1)
+
+model <- lm(insecurity ~ benefits, data = merged_df)
+summary(model)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.0196 -0.9344 -0.5194  1.5136  2.6058 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 1.142e+01  7.618e-01  14.986  1.1e-12 ***
+benefits    1.671e-05  1.183e-05   1.412    0.172    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.603 on 21 degrees of freedom
+  (4 observations deleted due to missingness)
+Multiple R-squared:  0.08676,	Adjusted R-squared:  0.04327 
+F-statistic: 1.995 on 1 and 21 DF,  p-value: 0.1725
+# regression for SNAP benefits and food insecurity high p-value low R-squared
+colnames(Food)[1] <- "year"
+colnames(snap)[1] <- "year"
+colnames(snap)[1] <- "year"
+colnames(final_df)[2] <- "insecurity"
+colnames(final_df)[4] <- "part"
+Food$year <- as.numeric(Food$year)
+snap$year <- as.numeric(snap$year)
+poverty$year <- as.numeric(poverty$year)
+fraud$year <- as.numeric(fraud$year)
+#changing column names and making titles numeric
+str(Food)
+fraud <- read_excel("/Users/mominghayoor/Desktop/ `Lab1_HPS`/ecometrics /Assignment #1/SNAPERROR.xlsx")
+poverty <- read_excel("/Users/mominghayoor/Desktop/ `Lab1_HPS`/ecometrics /Assignment #1/pov2.xlsx")
+recession <- read_excel("/Users/mominghayoor/Desktop/ `Lab1_HPS`/ecometrics /Assignment #1/recession1.xlsx")
+final_df <- Food %>%
+  left_join(snap, by = "year") %>%
+  left_join(allunem, by = "year") %>%
+  left_join(poverty, by = "year") %>%
+  left_join(fraud, by = "year") %>%
+  left_join(participants_df, by = "year")
+  summary(final_df$insecurity)
+  final_df$insecurity <- as.numeric(gsub("%", "", final_df$insecurity))
+  
+model1 <- lm(insecurity ~ benefits, data = clean_df)
+summary(model1)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2.1564 -0.8979 -0.4052  1.1360  2.5910 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 1.094e+01  7.133e-01  15.342 2.16e-11 ***
+benefits    3.081e-05  1.184e-05   2.601   0.0186 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.449 on 17 degrees of freedom
+Multiple R-squared:  0.2847,	Adjusted R-squared:  0.2426 
+F-statistic: 6.766 on 1 and 17 DF,  p-value: 0.01863
+#stats for Insecurity and benefits
+
+model2 <- lm(insecurity ~ benefits + UNRATE + povdata, data = clean_df)
+summary(model2)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.83207 -0.38023 -0.11477  0.06948  2.56951 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  7.897e+00  2.170e+00   3.639 0.002426 ** 
+benefits     3.067e-05  6.939e-06   4.421 0.000496 ***
+UNRATE       6.503e-01  1.880e-01   3.459 0.003510 ** 
+povdata     -3.889e+00  1.621e+01  -0.240 0.813674    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.8202 on 15 degrees of freedom
+Multiple R-squared:  0.7979,	Adjusted R-squared:  0.7575 
+F-statistic: 19.74 on 3 and 15 DF,  p-value: 1.821e-05
+#summary of insecurity ~ benefits + unemployment very significant with UNRATE
+
+house <- read_excel("/Users/mominghayoor/Desktop/ `Lab1_HPS`/ecometrics /Assignment #1/hh4.xls", skip = 1)
+
+income$year <- as.numeric(income$year)
+
+clean_df <- Food %>%
+  left_join(snap, by = "year") %>%
+  left_join(allunem, by = "year") %>%
+  left_join(poverty, by = "year") %>%
+  left_join(fraud, by = "year") %>%
+  left_join(income, by = "year") %>%
+  left_join(house, by = "year")
+  
+  colnames(clean_df)[2] <- "insecurity"
+  colnames(clean_df)[4] <- "part"
+ clean_df$povdata <- as.numeric(as.character(clean_df$povdata))
+
+model3 <- lm(insecurity ~ benefits + UNRATE + povdata + error + incomedata, data = clean_df)
+summary(model3)
+clean_df$insecurity <- as.numeric(as.character(clean_df$insecurity))
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.8552 -0.3943 -0.1456  0.2408  1.5634 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  3.722e+01  1.030e+01   3.615 0.003141 ** 
+benefits     6.140e-05  1.201e-05   5.114 0.000199 ***
+UNRATE       5.202e-01  1.710e-01   3.042 0.009442 ** 
+povdata     -6.976e+01  2.719e+01  -2.566 0.023480 *  
+error       -4.058e-01  1.768e-01  -2.296 0.038959 *  
+incomedata  -2.090e-04  8.419e-05  -2.483 0.027475 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.6842 on 13 degrees of freedom
+  (14 observations deleted due to missingness)
+Multiple R-squared:  0.8781,	Adjusted R-squared:  0.8312 
+F-statistic: 18.73 on 5 and 13 DF,  p-value: 1.571e-05
+
+#summary of insecurity ~ benefits + unemployment + poverty poverty and UNRATE are analogous doesnt change the model much
+model4 <- lm(log(insecurity) ~ log(benefits) + UNRATE + povdata + incomedata + error + part + household, data = clean_df)
+summary(model4)
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-0.068027 -0.024965 -0.004264  0.014960  0.114830 
+
+Coefficients:
+                Estimate Std. Error t value Pr(>|t|)   
+(Intercept)    6.698e+00  4.501e+00   1.488  0.16249   
+log(benefits)  1.617e-01  1.374e-01   1.176  0.26229   
+UNRATE         5.049e-02  2.071e-02   2.438  0.03125 * 
+povdata       -5.538e+00  2.826e+00  -1.960  0.07367 . 
+incomedata    -2.469e-05  7.813e-06  -3.161  0.00821 **
+error         -6.468e-03  1.163e-02  -0.556  0.58823   
+part           3.086e-06  9.068e-06   0.340  0.73947   
+household     -1.340e+00  1.534e+00  -0.874  0.39946   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.05456 on 12 degrees of freedom
+  (15 observations deleted due to missingness)
+Multiple R-squared:  0.8956,	Adjusted R-squared:  0.8348 
+F-statistic: 14.71 on 7 and 12 DF,  p-value: 5.094e-05
+
+#full regression with all variables error and participation do not effect the dependent as much as i thought it would. 
+
+clean_df <- clean_df %>%
+  left_join(recession, by = "year")
+  
+  model5 <- lm(insecurity ~ benefits + UNRATE + povdata + error + incomedata + error + part + household + indicator, data = clean_df)
+  
+ summary(model5)
+ 
+ Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.63674 -0.22297  0.03338  0.16055  0.77502 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)   
+(Intercept) -6.628e+00  4.635e+01  -0.143  0.88887   
+benefits     5.047e-05  2.817e-05   1.792  0.10068   
+UNRATE       6.574e-02  2.595e-01   0.253  0.80466   
+povdata      9.951e+00  3.451e+01   0.288  0.77847   
+error       -1.561e-02  2.167e-01  -0.072  0.94388   
+incomedata  -1.361e-04  8.374e-05  -1.626  0.13232   
+part        -2.905e-06  8.549e-05  -0.034  0.97350   
+household    9.435e+00  1.677e+01   0.563  0.58493   
+indicator    2.277e+00  6.620e-01   3.439  0.00553 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.5113 on 11 degrees of freedom
+  (15 observations deleted due to missingness)
+Multiple R-squared:  0.9477,	Adjusted R-squared:  0.9097 
+F-statistic: 24.94 on 8 and 11 DF,  p-value: 5.374e-06
+clean_df <- clean_df %>%
+  mutate(
+    benefits_lag1 = lag(benefits, 1),
+    error_lag1 = lag(error, 1)
+  )
+  
+  clean_df <- clean_df %>% drop_na(insecurity, benefits, error, UNRATE, povdata,part,incomedata,household,indicator,benefits_lag1,error_lag1)
+
+model6 <- lm(insecurity ~ benefits * error + UNRATE + povdata + indicator,
+  data = clean_df)
+             
+             summary(model6)
+             
+             library(car)
+vif(model)  # variance inflation factors
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.83788 -0.25505  0.04354  0.17853  0.83788 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(>|t|)   
+(Intercept)     1.776e+00  5.861e+00   0.303   0.7681   
+benefits       -3.352e-05  3.576e-05  -0.937   0.3707   
+error          -3.661e-01  3.545e-01  -1.033   0.3261   
+UNRATE          1.577e-01  1.892e-01   0.833   0.4241   
+povdata         5.821e+01  3.203e+01   1.817   0.0992 . 
+indicator       2.265e+00  6.967e-01   3.251   0.0087 **
+benefits:error  7.624e-06  4.212e-06   1.810   0.1004   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.5673 on 10 degrees of freedom
+Multiple R-squared:  0.9353,	Adjusted R-squared:  0.8965 
+F-statistic:  24.1 on 6 and 10 DF,  p-value: 2.131e-05
+
+stargazer(model1, model2, model3, model4, model5,model6,
+          type = "text",
+          title = "Regression Results: SNAP, Fraud, and Food Insecurity",
+          dep.var.labels = "Food Insecurity (%)",
+          covariate.labels = c(
+            "SNAP Spending",
+            "Unemployment Rate",
+            "Poverty Rate",
+            "Fraud / Theft Proxy",
+            "SNAP Participants",
+            "SNAP × Fraud",
+            "Lagged SNAP",
+            "Lagged Fraud"
+          ),
+          omit = "factor(year)",
+          no.space = TRUE)
+          
+ model7 <- lm(
+  insecurity ~ benefits * error + UNRATE + povdata + indicator + benefits_lag1 + error_lag1,
+  data = clean_df)
+  
+  summary(model7)
+  Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.58534 -0.23062  0.04747  0.32595  0.58534 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(>|t|)   
+(Intercept)     4.250e+00  5.695e+00   0.746  0.47689   
+benefits       -9.593e-05  7.205e-05  -1.331  0.21974   
+error          -1.201e+00  4.969e-01  -2.416  0.04209 * 
+UNRATE          2.567e-01  3.389e-01   0.757  0.47056   
+povdata         4.481e+01  3.231e+01   1.387  0.20289   
+indicator       2.243e+00  6.065e-01   3.698  0.00606 **
+benefits_lag1   6.815e-05  5.443e-05   1.252  0.24592   
+error_lag1      6.900e-01  4.142e-01   1.666  0.13427   
+benefits:error  7.730e-06  3.725e-06   2.075  0.07163 . 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4817 on 8 degrees of freedom
+Multiple R-squared:  0.9627,	Adjusted R-squared:  0.9254 
+F-statistic:  25.8 on 8 and 8 DF,  p-value: 6.198e-05
+
+
+
+library(stargazer)
+
+stargazer(model1, model2, model3, model4, model5, model6, model7,
+          type = "text",                        # Use "html" or "latex" for report-ready output
+          title = "Table 1: Nested Regression Models of Food Insecurity",
+          dep.var.labels = c("Food Insecurity Index"),
+          column.labels = c("Model 1", "Model 2", "Model 3", "Model 4", "Model 5", "Model 6", "Model 7"),
+          covariate.labels = c("Benefits", "Error", "Benefits × Error", "UNRATE", "Poverty Rate", 
+                               "Recession (Binary)", "Benefits Lag 1", "Error Lag 1", "Benefits²"),
+          digits = 3,
+          single.row = TRUE,
+          align = TRUE,
+          omit.stat = c("f", "ser"),              # omit F-stat & residual std. error if you want cleaner table
+          star.char = c("*", "**", "***"),         # significance stars
+          star.cutoffs = c(0.05, 0.01, 0.001),    # define cutoffs
+          notes = "Notes: All models are nested. Model 7 includes interaction and lagged controls. Significance levels: *p<0.05; **p<0.01; ***p<0.001"
+)
+
+Table 1: Nested Regression Models of Food Insecurity
+===========================================================================================================================================================
+                                                                             Dependent variable:                                                           
+                   ----------------------------------------------------------------------------------------------------------------------------------------
+                                      Food Insecurity Index                       log(insecurity)                         insecurity                      
+                         Model 1             Model 2              Model 3             Model 4             Model 5           Model 6            Model 7     
+                           (1)                 (2)                  (3)                 (4)                 (5)               (6)                (7)       
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+Benefits           0.00003* (0.00001)  0.00003*** (0.00001) 0.0001*** (0.00001)                      0.0001 (0.00003)  -0.00003 (0.00004) -0.0001 (0.0001) 
+Error                                                                              0.162 (0.137)                                                           
+Benefits × Error                         0.650** (0.188)      0.520** (0.171)      0.050* (0.021)      0.066 (0.259)     0.158 (0.189)      0.257 (0.339)  
+UNRATE                                   -3.889 (16.214)     -69.757* (27.187)     -5.538 (2.826)     9.951 (34.515)    58.213 (32.030)    44.812 (32.311) 
+Poverty Rate                                                  -0.406* (0.177)      -0.006 (0.012)     -0.016 (0.217)     -0.366 (0.355)    -1.201* (0.497) 
+Recession (Binary)                                                               0.00000 (0.00001)   -0.00000 (0.0001)                                     
+Benefits Lag 1                                                                     -1.340 (1.534)     9.435 (16.768)                                       
+Error Lag 1                                                                                           2.277** (0.662)   2.265** (0.697)    2.243** (0.607) 
+Benefits²                                                    -0.0002* (0.0001)  -0.00002** (0.00001) -0.0001 (0.0001)                                      
+benefits_lag1                                                                                                                              0.0001 (0.0001) 
+error_lag1                                                                                                                                  0.690 (0.414)  
+benefits:error                                                                                                         0.00001 (0.00000)  0.00001 (0.00000)
+Constant            10.943*** (0.713)    7.897** (2.170)     37.223** (10.297)     6.698 (4.501)      -6.628 (46.346)    1.776 (5.861)      4.250 (5.695)  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+Observations               19                   19                  19                   20                 20                 17                17        
+R2                        0.285               0.798                0.878               0.896               0.948             0.935              0.963      
+Adjusted R2               0.243               0.757                0.831               0.835               0.910             0.896              0.925      
+===========================================================================================================================================================
+Note:                                                                                                                         *p<0.05; **p<0.01; ***p<0.001
+                         Notes: All models are nested. Model 7 includes interaction and lagged controls. Significance levels: *p<0.05; **p<0.01; ***p<0.001
+                         
+                         
+library(officer)
+library(flextable)
+library(broom)
+          
+          
+models <- list(model1, model2, model3, model4, model5, model6, model7)
+doc <- read_docx() %>%
+  body_add_par("Nested Regression Models", style = "heading 1")
+
+for (i in seq_along(models)) {
+  tidy_model <- broom::tidy(models[[i]])
+  ft <- flextable(tidy_model) %>%
+    set_header_labels(term = "Predictor", estimate = "Coefficient", std.error = "Std. Error", statistic = "t value", p.value = "p-value") %>%
+    colformat_double(digits = 3) %>%
+    autofit() %>%
+    bold(part = "header") %>%
+    add_footer_lines(values = paste("Model", i))
+  
+  doc <- doc %>%
+    body_add_par(paste("Model", i), style = "heading 2") %>%
+    body_add_flextable(ft)
+}
+
+
+print(doc, target = "NestedModels_All.docx")
+library(ggplot2)
+
+# Residualize insecurity (remove controls)
+res_y <- resid(lm(insecurity ~ UNRATE + povdata + error + incomedata + indicator, data = clean_df))
+
+# Residualize benefits (remove same controls)
+res_x <- resid(lm(benefits ~ UNRATE + povdata + error + incomedata + indicator, data = clean_df))
+
+# Plot residuals
+ggplot(data.frame(res_x, res_y), aes(x = res_x, y = res_y)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(title = "Partial Relationship: Benefits and Food Insecurity",
+       x = "Benefits (Residualized)",
+       y = "Food Insecurity (Residualized)") +
+  theme_minimal()
+  
+  # Create high/low error groups
+clean_df$error_group <- ifelse(clean_df$error > median(clean_df$error), "High Error", "Low Error")
+
+ggplot(clean_df, aes(x = benefits, y = insecurity, color = error_group)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(title = "Effect of Benefits by Error Level",
+       color = "Error Level") +
+  theme_minimal()
+  
+  library(ggplot2)
+
+# Create a new dataset holding other variables at their mean
+newdata <- data.frame(
+  benefits = seq(min(clean_df$benefits), max(clean_df$benefits), length.out = 100),
+  error = 0,  # baseline
+  UNRATE = mean(clean_df$UNRATE, na.rm = TRUE),
+  povdata = mean(clean_df$povdata, na.rm = TRUE),
+  incomedata = mean(clean_df$incomedata, na.rm = TRUE),
+  indicator = 0,
+  benefits_lag1 = mean(clean_df$benefits_lag1, na.rm = TRUE),
+  error_lag1 = mean(clean_df$error_lag1, na.rm = TRUE)
+)
+
+# Predicted food insecurity
+newdata$predicted_insecurity <- predict(model7, newdata = newdata)
+
+# Plot
+ggplot(newdata, aes(x = benefits, y = predicted_insecurity)) +
+  geom_line(color = "steelblue", size = 1.2) +
+  labs(
+    title = "Predicted Effect of Benefits on Food Insecurity (Model 7)",
+    x = "Benefits",
+    y = "Predicted Food Insecurity"
+  ) +
+  theme_minimal()
+  
+  plot(model7$fitted.values, resid(model7))
+abline(h = 0, col = "red")
+#checks for heteroskedacity 
+
+plot(clean_df$year, resid(model7), type="b")
+#autocorrelatation 
+
+cor(clean_df[, c("benefits","error","UNRATE","povdata","incomedata","household","part")], use="complete.obs")
+#Multicollinearity
+library(lmtest)
+resettest(model7, power = 2:3, type="fitted")
+
+#non stationary 
+
+library(tseries)
+adf.test(clean_df$insecurity)
+Augmented Dickey-Fuller Test
+
+data:  clean_df$insecurity
+Dickey-Fuller = -1.2753, Lag order = 2, p-value = 0.8485
+#dependent varaible is non stationary 
+
+
+library(car)
+influenceIndexPlot(model7)  # Cook's distance, leverage, studentized residuals
+
+residuals_model <- resid(model7)
+hist(residuals_model,
+     main = "Histogram of Residuals",
+     xlab = "Residuals")
+ 
+#residual normality  
+
+write_xlsx(clean_df, "clean_df.xlsx")
